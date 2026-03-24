@@ -1,0 +1,66 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contacts",
+  "info": {
+    "singularName": "contact",
+    "pluralName": "contacts",
+    "displayName": "Contact"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "firstName": {
+      "type": "string",
+      "required": true
+    },
+    "lastName": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "elected_official",
+        "staff",
+        "organizer",
+        "ally",
+        "media",
+        "other"
+      ]
+    },
+    "notes": {
+      "type": "blocks"
+    },
+    "lastContactedAt": {
+      "type": "datetime"
+    },
+    "organization": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::organization.organization",
+      "inversedBy": "contacts"
+    },
+    "campaigns": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::campaign.campaign",
+      "inversedBy": "contacts"
+    },
+    "interactionLogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::interaction-log.interaction-log",
+      "mappedBy": "contact"
+    }
+  }
+}

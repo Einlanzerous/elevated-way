@@ -1,0 +1,72 @@
+{
+  "kind": "collectionType",
+  "collectionName": "interaction_logs",
+  "info": {
+    "singularName": "interaction-log",
+    "pluralName": "interaction-logs",
+    "displayName": "Interaction Log"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "date": {
+      "type": "datetime",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "email_sent",
+        "email_received",
+        "phone_call",
+        "meeting",
+        "event",
+        "social_media",
+        "letter",
+        "testimony",
+        "other"
+      ],
+      "required": true
+    },
+    "direction": {
+      "type": "enumeration",
+      "enum": ["outbound", "inbound"]
+    },
+    "notes": {
+      "type": "text"
+    },
+    "followUpDate": {
+      "type": "date"
+    },
+    "followUpCompleted": {
+      "type": "boolean",
+      "default": false
+    },
+    "contact": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::contact.contact",
+      "inversedBy": "interactionLogs",
+      "required": true
+    },
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::campaign.campaign",
+      "inversedBy": "interactionLogs"
+    },
+    "legislativeBill": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::legislative-bill.legislative-bill",
+      "inversedBy": "interactionLogs"
+    },
+    "emailTemplate": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::email-template.email-template",
+      "inversedBy": "interactionLogs"
+    }
+  }
+}

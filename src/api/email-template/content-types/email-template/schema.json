@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "email_templates",
+  "info": {
+    "singularName": "email-template",
+    "pluralName": "email-templates",
+    "displayName": "Email Template"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "subject": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "blocks"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "initial_outreach",
+        "follow_up",
+        "thank_you",
+        "call_to_action",
+        "newsletter"
+      ]
+    },
+    "campaign": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::campaign.campaign",
+      "inversedBy": "emailTemplates"
+    },
+    "interactionLogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::interaction-log.interaction-log",
+      "mappedBy": "emailTemplate"
+    }
+  }
+}

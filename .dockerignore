@@ -1,0 +1,12 @@
+.git
+.env
+.tmp
+.cache
+node_modules
+build
+dist
+.strapi
+*.log
+.DS_Store
+.idea
+.vscode

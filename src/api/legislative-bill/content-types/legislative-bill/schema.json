@@ -1,0 +1,103 @@
+{
+  "kind": "collectionType",
+  "collectionName": "legislative_bills",
+  "info": {
+    "singularName": "legislative-bill",
+    "pluralName": "legislative-bills",
+    "displayName": "Legislative Bill"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "billNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "blocks"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "introduced",
+        "in_committee",
+        "passed_committee",
+        "second_reading",
+        "third_reading",
+        "passed_chamber",
+        "sent_to_other_chamber",
+        "signed",
+        "vetoed",
+        "dead"
+      ]
+    },
+    "previousStatus": {
+      "type": "enumeration",
+      "enum": [
+        "introduced",
+        "in_committee",
+        "passed_committee",
+        "second_reading",
+        "third_reading",
+        "passed_chamber",
+        "sent_to_other_chamber",
+        "signed",
+        "vetoed",
+        "dead"
+      ]
+    },
+    "chamber": {
+      "type": "enumeration",
+      "enum": ["illinois_house", "illinois_senate", "chicago_city_council"]
+    },
+    "sponsor": {
+      "type": "string"
+    },
+    "coSponsors": {
+      "type": "text"
+    },
+    "session": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "lastScrapedAt": {
+      "type": "datetime"
+    },
+    "lastStatusChangeAt": {
+      "type": "datetime"
+    },
+    "stance": {
+      "type": "enumeration",
+      "enum": ["support", "oppose", "watch", "neutral"]
+    },
+    "stanceNotes": {
+      "type": "text"
+    },
+    "campaigns": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::campaign.campaign",
+      "inversedBy": "legislativeBills"
+    },
+    "interactionLogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::interaction-log.interaction-log",
+      "mappedBy": "legislativeBill"
+    },
+    "scrapedArticles": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::scraped-article.scraped-article",
+      "inversedBy": "legislativeBills"
+    }
+  }
+}

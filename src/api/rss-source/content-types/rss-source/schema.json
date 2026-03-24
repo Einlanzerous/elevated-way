@@ -1,0 +1,44 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rss_sources",
+  "info": {
+    "singularName": "rss-source",
+    "pluralName": "rss-sources",
+    "displayName": "RSS Source"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "feedUrl": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "websiteUrl": {
+      "type": "string"
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "fetchIntervalMinutes": {
+      "type": "integer",
+      "default": 60
+    },
+    "lastFetchedAt": {
+      "type": "datetime"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "rssSources"
+    }
+  }
+}

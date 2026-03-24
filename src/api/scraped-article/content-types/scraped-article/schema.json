@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "scraped_articles",
+  "info": {
+    "singularName": "scraped-article",
+    "pluralName": "scraped-articles",
+    "displayName": "Scraped Article"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "sourceUrl": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "sourceName": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "fullContent": {
+      "type": "blocks"
+    },
+    "publishedAt": {
+      "type": "datetime"
+    },
+    "fetchedAt": {
+      "type": "datetime"
+    },
+    "isRelevant": {
+      "type": "boolean",
+      "default": true
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "scrapedArticles"
+    },
+    "legislativeBills": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::legislative-bill.legislative-bill",
+      "mappedBy": "scrapedArticles"
+    }
+  }
+}
